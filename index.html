@@ -1,0 +1,121 @@
+export default function BarbeariaSite() { const servicos = [ { nome: 'Corte Completo', preco: 'R$ 35' }, { nome: 'Degradê', preco: 'R$ 25' }, { nome: 'Navalhado', preco: 'R$ 30' }, { nome: 'Luzes', preco: 'R$ 60' }, { nome: 'Platinado', preco: 'R$ 80' }, { nome: 'Barba', preco: 'R$ 15' }, { nome: 'Sombrancelha', preco: 'R$ 10' }, ];
+
+const fotos = [ 'https://images.unsplash.com/photo-1622286342621-4bd786c2447c?q=80&w=1200&auto=format&fit=crop', 'https://images.unsplash.com/photo-1517832606299-7ae9b720a186?q=80&w=1200&auto=format&fit=crop', 'https://images.unsplash.com/photo-1521590832167-7bcbfaa6381f?q=80&w=1200&auto=format&fit=crop', 'https://images.unsplash.com/photo-1503951914875-452162b0f3f1?q=80&w=1200&auto=format&fit=crop', ];
+
+return ( <div className="min-h-screen bg-black text-white font-sans"> {/* Header */} <header className="bg-black border-b border-yellow-500 sticky top-0 z-50"> <div className="max-w-6xl mx-auto flex flex-col sm:flex-row items-center justify-between px-6 py-4 gap-4 sm:gap-0"> <div> <h1 className="text-3xl font-extrabold text-yellow-400 tracking-widest"> DOCORTE </h1> <p className="text-gray-300 italic text-sm">Barbearia Premium</p> </div>
+
+<a
+        href="https://wa.me/556696612414"
+        target="_blank"
+        className="bg-yellow-400 hover:bg-yellow-500 transition px-5 py-2 rounded-xl text-black font-bold shadow-lg"
+      >
+        Agendar
+      </a>
+    </div>
+  </header>
+
+  {/* Hero */}
+  <section className="relative h-[500px] flex items-center justify-center overflow-hidden">
+    <img
+      src="https://images.unsplash.com/photo-1585747860715-2ba37e788b70?q=80&w=1400&auto=format&fit=crop"
+      alt="Barbearia"
+      className="absolute inset-0 w-full h-full object-cover opacity-30"
+    />
+
+    <div className="relative z-10 text-center px-4">
+      <div className="w-32 h-32 mx-auto rounded-full border-4 border-yellow-400 flex items-center justify-center mb-6 bg-black/70">
+        <span className="text-5xl">✂️</span>
+      </div>
+
+      <h2 className="text-4xl sm:text-5xl md:text-7xl font-extrabold text-yellow-400 tracking-widest">
+        DOCORTE
+      </h2>
+
+      <p className="text-2xl italic text-white mt-2">
+        Barbearia
+      </p>
+
+      <p className="max-w-2xl mx-auto mt-6 text-gray-300 text-lg leading-relaxed px-2">
+        Cortes modernos, degradê perfeito, barba alinhada e atendimento profissional com estilo premium.
+      </p>
+    </div>
+  </section>
+
+  {/* Serviços */}
+  <section className="py-20 px-6 bg-zinc-950">
+    <div className="max-w-5xl mx-auto">
+      <h3 className="text-4xl font-bold text-center text-yellow-400 mb-12">
+        Tabela de Preços
+      </h3>
+
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {servicos.map((item, index) => (
+          <div
+            key={index}
+            className="bg-black border border-yellow-500 rounded-2xl p-6 flex items-center justify-between hover:scale-105 transition duration-300 shadow-xl"
+          >
+            <h4 className="text-xl font-semibold">{item.nome}</h4>
+            <span className="text-yellow-400 font-bold text-2xl">
+              {item.preco}
+            </span>
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Galeria */}
+  <section className="py-20 px-6 bg-black">
+    <div className="max-w-6xl mx-auto">
+      <h3 className="text-4xl font-bold text-center text-yellow-400 mb-12">
+        Nossos Cortes
+      </h3>
+
+      <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        {fotos.map((foto, index) => (
+          <div
+            key={index}
+            className="overflow-hidden rounded-2xl border-2 border-yellow-500 shadow-lg hover:scale-105 transition duration-300"
+          >
+            <img
+              src={foto}
+              alt={`Corte ${index + 1}`}
+              className="w-full h-72 object-cover"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  {/* Contato */}
+  <section className="py-20 px-6 bg-zinc-950">
+    <div className="max-w-4xl mx-auto text-center">
+      <h3 className="text-4xl font-bold text-yellow-400 mb-6">
+        Agende Seu Horário
+      </h3>
+
+      <p className="text-gray-300 text-lg mb-8">
+        Atendimento profissional com qualidade e estilo.
+      </p>
+
+      <a
+        href="https://wa.me/556696612414"
+        target="_blank"
+        className="inline-block bg-yellow-400 hover:bg-yellow-500 transition text-black font-bold px-8 py-4 rounded-2xl text-xl shadow-lg"
+      >
+        Chamar no WhatsApp
+      </a>
+    </div>
+  </section>
+
+  {/* Footer */}
+  <footer className="bg-black border-t border-yellow-500 py-6 text-center text-gray-400">
+    <div className="space-y-2">
+      <p>© 2026 DOCORTE Barbearia - Todos os direitos reservados.</p>
+      <p className="text-yellow-400 font-semibold">WhatsApp: (66) 9661-2414</p>
+    </div>
+  </footer>
+</div>
+
+); }
